@@ -9,12 +9,12 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import { frames, seqDir } from '@/components/frames';
 
 type Beat = { k: string; p: string };
-type Props = { words: string[]; sub: string; beats: Beat[]; count: number; poster: ReactNode };
+type Props = { words: string[]; sub: string; beats: Beat[]; count: number; poster: ReactNode; cta?: ReactNode };
 
 const INTRO = 0.13; // the film up to here plays on load: the bars strike on
 const STARTS = [0, 0.19, 0.36, 0.7]; // where each beat begins, as a fraction of the film
 
-export function HallFilm({ words, sub, beats, count, poster }: Props) {
+export function HallFilm({ words, sub, beats, count, poster, cta }: Props) {
   const section = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
@@ -27,7 +27,7 @@ export function HallFilm({ words, sub, beats, count, poster }: Props) {
     const k = sec.querySelector<HTMLElement>('[data-beat-k]')!;
     const p = sec.querySelector<HTMLElement>('[data-beat-p]')!;
     const track = sec.querySelector<HTMLElement>('[data-track]')!;
-    const film = frames(cv, seqDir('/seq/hall', '/seq/hall-s'), count, { tall: 0.6 });
+    const film = frames(cv, seqDir('/seq/hall'), count, { tall: 0.6 });
     film.ready.then((ok) => ok && sec.setAttribute('data-film', 'on'));
     let beat = -1;
     const setBeat = (t: number) => {
@@ -89,6 +89,7 @@ export function HallFilm({ words, sub, beats, count, poster }: Props) {
                 ))}
               </h1>
               <p className="hall-sub">{sub}</p>
+              {cta}
             </div>
             <div className="hall-beat" aria-hidden="true">
               <span className="lab">

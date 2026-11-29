@@ -40,6 +40,11 @@ export function Landing({ locale }: { locale: Locale }) {
         beats={hall.beats}
         count={sequences.hall}
         poster={<Thing locale={locale} name="hall-end" sizes="100vw" priority />}
+        cta={
+          <a className="btn hall-cta" href="#send" data-cta>
+            {m.cta.label} <span className="arrow">→</span>
+          </a>
+        }
       />
 
       <section className="sec wrap">

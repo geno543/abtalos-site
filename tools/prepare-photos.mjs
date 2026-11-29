@@ -3,7 +3,7 @@
 // Every picture on the site comes from one scene, ../3d/build_hall.py (renders in ../3d/renders/hall):
 //   public/photos/<name>-<width>.webp   stills, with src/site/photos.json listing widths and size
 //   public/photos/arm-lines.webp        the arm's line drawing, white on transparent (the wipe)
-//   public/seq/hall[-s]/fNNN.webp       the hero film (final frames in ../3d/renders/hall_hq/hero), and a small set for phones
+//   public/seq/hall[-s|-l]/fNNN.webp    the hero film (final frames in ../3d/renders/hall_hq/hero): 1280 wide, 960 for phones, 1600 for large screens
 //   public/seq/draft/fNNN.webp          the closing: a frame of light drafted over the empty plinth
 //   public/seq/arm/fNNN.webp            the Lab: the arm closing
 import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -41,23 +41,24 @@ if (existsSync(H + 'lines.png')) {
   await put('arm-drawing', await sharp(white).flatten({ background: '#0b0c0e' }).png().toBuffer(), 88);
 }
 
-const seq = async (from, to, width, quality) => {
+const seq = async (from, to, width, quality, gain = 1) => {
   if (!existsSync(from)) { console.log(to, 'MISSING'); return 0; }
   rmSync(to, { recursive: true, force: true }); mkdirSync(to, { recursive: true });
   const files = readdirSync(from).filter((f) => /^f\d+\.(webp|png)$/.test(f)).sort();
-  for (const [i, f] of files.entries()) await sharp(`${from}/${f}`).resize({ width, withoutEnlargement: true }).webp({ quality }).toFile(`${to}/f${String(i).padStart(3, '0')}.webp`);
+  for (const [i, f] of files.entries()) await sharp(`${from}/${f}`).resize({ width, withoutEnlargement: true }).linear(gain, 0).webp({ quality }).toFile(`${to}/f${String(i).padStart(3, '0')}.webp`);
   console.log(to, files.length, 'frames');
   return files.length;
 };
 const hero = existsSync('../3d/renders/hall_hq/hero') && readdirSync('../3d/renders/hall_hq/hero').length >= 84 ? '../3d/renders/hall_hq/hero' : H + 'hero';
 const counts = {
-  hall: await seq(hero, 'public/seq/hall', 1600, 80),
+  hall: await seq(hero, 'public/seq/hall', 1280, 80),
+  hallLarge: await seq(hero, 'public/seq/hall-l', 1600, 80),
   hallSmall: await seq(hero, 'public/seq/hall-s', 960, 74),
-  draft: await seq(H + 'draft', 'public/seq/draft', 1280, 80),
+  draft: await seq(H + 'draft', 'public/seq/draft', 1280, 80, 1.55),   // the closing is lit a little brighter than rendered
   arm: await seq(H + 'assemble', 'public/seq/arm', 1280, 80),
 };
 // the posters: the film's last frame, the closing's resting frame, the Lab's first frame
-if (counts.hall) await put('hall-end', `public/seq/hall/f${String(counts.hall - 1).padStart(3, '0')}.webp`, 82);
+if (counts.hall) await put('hall-end', `public/seq/hall-l/f${String(counts.hall - 1).padStart(3, '0')}.webp`, 82);
 if (counts.draft) await put('draft', `public/seq/draft/f${String(Math.round((counts.draft - 1) * 0.46)).padStart(3, '0')}.webp`, 82);
 await put('arm-apart', counts.arm ? 'public/seq/arm/f000.webp' : H + 'arm.webp', 82);
 

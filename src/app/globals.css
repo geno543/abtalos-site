@@ -1288,10 +1288,6 @@ html[lang='ar'] .wipe-tag {
   height: 100%;
   object-fit: cover;
 }
-.last canvas,
-.last-poster img {
-  filter: brightness(1.55);
-}
 .last canvas {
   opacity: 0;
   transition: opacity 0.5s;
@@ -1321,8 +1317,7 @@ html[lang='ar'] .wipe-tag {
 }
 .last-in .composer {
   margin-top: clamp(22px, 3.4vh, 36px);
-  background: rgb(6 6 7 / 0.6);
-  backdrop-filter: blur(6px);
+  background: rgb(6 6 7 / 0.78);
   border-color: color-mix(in srgb, var(--fg) 22%, transparent);
 }
 .last-in .composer:focus-within {
@@ -1336,11 +1331,8 @@ html[lang='ar'] .wipe-tag {
   z-index: 2;
 }
 
-/* pictures open like a shutter; the cut corner is their resting shape */
-html.motion [data-rv='open'] {
-  clip-path: inset(0 0 100% 0);
-}
-html.motion [data-rv='open'].in {
+/* a picture keeps its cut corner when it arrives (the reveal's own clip is for headings) */
+html.motion :is(.plate, .head-pic, .symbol-pic)[data-rv].in {
   clip-path: var(--cut-shape);
 }
 
@@ -1382,4 +1374,14 @@ html.motion [data-rv='open'].in {
 .pin .lab {
   min-width: 44px;
   justify-content: center;
+}
+/* the bar's button is hidden on phones, so the film carries the one action there */
+.hall-cta {
+  display: none;
+}
+@media (max-width: 760px) {
+  .hall-cta {
+    display: inline-flex;
+    margin-top: 18px;
+  }
 }

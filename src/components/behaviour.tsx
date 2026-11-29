@@ -37,7 +37,7 @@ export function Behaviour() {
         const i = seen.get(p) ?? 0;
         seen.set(p, i + 1);
         el.style.setProperty('--i', String(Math.min(i, 7)));
-        el.dataset.rv = el.tagName === 'H2' ? 'mask' : el.classList.contains('plate') ? 'open' : 'rise';
+        el.dataset.rv = el.tagName === 'H2' ? 'mask' : 'rise';
       });
       const rise = new IntersectionObserver(
         (entries) =>

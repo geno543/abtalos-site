@@ -1,5 +1,5 @@
 // A frame sequence on a canvas (the hall's film, the closing's draft). Frames load in order, the first
-// dozen one by one so the picture appears early, the rest four at a time; the nearest loaded frame is
+// dozen one by one so the picture appears early, the rest four at a time, each decoded before it counts; the nearest loaded frame is
 // drawn, and only when it changes. On wide screens the picture covers the canvas (optionally a little
 // larger and pushed away from the text); on tall screens it sits in the upper part, above the copy.
 
@@ -35,8 +35,13 @@ export function frames(canvas: HTMLCanvasElement, dir: string, n: number, o: Fra
       const im = new Image();
       im.decoding = 'async';
       im.onload = () => {
-        loaded[i] = im;
-        ok();
+        // decoded off the main thread before it counts as loaded, so drawing it never decodes
+        const done = () => {
+          loaded[i] = im;
+          ok();
+        };
+        if (im.decode) im.decode().then(done, done);
+        else done();
       };
       im.onerror = () => ok();
       im.src = `${dir}/f${String(i).padStart(3, '0')}.webp`;
@@ -73,5 +78,5 @@ export function frames(canvas: HTMLCanvasElement, dir: string, n: number, o: Fra
   return { ready, draw, stop };
 }
 
-/** Phones get the small set of frames. */
-export const seqDir = (wide: string, small: string) => (window.matchMedia('(max-width: 760px)').matches ? small : wide);
+/** The set of frames that fits the screen: `-s` for phones, `-l` for large screens, the plain one between. */
+export const seqDir = (base: string) => (window.matchMedia('(max-width: 760px)').matches ? `${base}-s` : window.matchMedia('(min-width: 1500px)').matches ? `${base}-l` : base);

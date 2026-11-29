@@ -19,9 +19,14 @@ export function DraftCanvas({ count }: { count: number }) {
       ([e]) => {
         if (!e.isIntersecting || film) return;
         film = frames(cv, '/seq/draft', count, { zoom: 1.32, shift: 0.15, y: 0.5, tall: 0.5, tallZoom: 1.3, ty: 0.55 });
-        film.ready.then((ok) => ok && sec.setAttribute('data-film', 'on'));
+        const f = film;
+        f.ready.then((ok) => {
+          if (!ok) return;
+          f.draw(0.46); // drawn once while still off screen, so arriving costs nothing
+          sec.setAttribute('data-film', 'on');
+        });
       },
-      { rootMargin: '100% 0px' },
+      { rootMargin: '300% 0px' },
     );
     near.observe(sec);
     const io = new IntersectionObserver(([e]) => (seen = e.isIntersecting), { threshold: 0.3 });
