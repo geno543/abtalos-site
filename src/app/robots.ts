@@ -1,0 +1,9 @@
+import type { MetadataRoute } from 'next';
+import { SITE_URL } from '@/site/env';
+
+export const dynamic = 'force-static';
+
+export default function robots(): MetadataRoute.Robots {
+  const site = SITE_URL;
+  return { rules: { userAgent: '*', allow: '/' }, sitemap: `${site}/sitemap.xml` };
+}

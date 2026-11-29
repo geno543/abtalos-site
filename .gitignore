@@ -1,0 +1,9 @@
+node_modules/
+.next/
+out/
+.snaps/
+next-env.d.ts
+*.tsbuildinfo
+
+# local env overrides
+.env*.local

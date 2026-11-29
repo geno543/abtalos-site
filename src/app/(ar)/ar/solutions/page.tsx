@@ -1,0 +1,8 @@
+import { metadataFor } from '@/site/document';
+import { Solutions } from '@/site/pages/solutions';
+
+export const metadata = metadataFor('ar', '/solutions', 'solutions');
+
+export default function Page() {
+  return <Solutions locale="ar" />;
+}

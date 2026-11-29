@@ -1,0 +1,689 @@
+{
+  "meta": {
+    "title": "AB Talos · Got an idea? We build it.",
+    "description": "AB Talos is an engineering studio in Egypt. We build AI assistants, automations, apps, websites, devices and robots for people with an idea, and we teach the skills behind them."
+  },
+  "brand": {
+    "name": "AB Talos",
+    "tagline": "One line. No end."
+  },
+  "nav": {
+    "label": "Site",
+    "home": "Home",
+    "menu": "Menu",
+    "close": "Close",
+    "switchLocale": "عربي",
+    "switchLocaleLabel": "Read this page in Arabic",
+    "skip": "Skip to content"
+  },
+  "cta": {
+    "label": "Send your idea",
+    "whatsapp": "Hello AB Talos, I have an idea I want to build:"
+  },
+  "footer": {
+    "email": "[EMAIL]",
+    "whatsapp": "WhatsApp",
+    "where": "Egypt · working with clients in the Gulf and the UK",
+    "rights": "AB Talos. All rights reserved.",
+    "sitemap": "Pages"
+  },
+  "notFound": {
+    "title": "This page isn’t here.",
+    "lead": "The link may be old. The rest of the studio is one click away.",
+    "back": "Back to the home page"
+  },
+  "hero": {
+    "title": "Got an idea? We build it.",
+    "lead": "An assistant that answers your customers, a robot for your graduation project, a device that solves a problem, or a course to learn from. One team does the AI, the hardware and the website.",
+    "pick": "Which one are you?"
+  },
+  "ideas": [
+    {
+      "who": "Business owner",
+      "idea": "I run a clinic. I want it to answer patients at night and book them in.",
+      "thing": "A WhatsApp assistant",
+      "img": "assistant",
+      "href": "/solutions/ai-agents",
+      "what": [
+        "Answers in the customer’s own language, Arabic or English",
+        "Books the visit and sends the payment link",
+        "Hands the hard questions to someone on your team"
+      ],
+      "tags": "AI agents · automations"
+    },
+    {
+      "who": "Student",
+      "idea": "My graduation project is a robot that talks to people.",
+      "thing": "A graduation-project robot",
+      "img": "robot",
+      "href": "/solutions/robotics",
+      "what": [
+        "3D design and a print for every part",
+        "Electronics, a voice and a face that reacts",
+        "A model that understands and answers in Arabic"
+      ],
+      "tags": "robotics · gen AI"
+    },
+    {
+      "who": "Someone with an idea",
+      "idea": "I want a device in the car that wakes the driver if he falls asleep.",
+      "thing": "A device for your idea",
+      "img": "device",
+      "href": "/solutions/computer-vision",
+      "what": [
+        "A small camera and a model that sees the eyes closing",
+        "A sound and light alert before anything happens",
+        "A housing designed and printed to fit the car"
+      ],
+      "tags": "computer vision · IoT"
+    },
+    {
+      "who": "Learner",
+      "idea": "I want to learn AI from scratch.",
+      "thing": "Courses",
+      "img": "course",
+      "href": "/courses",
+      "what": [
+        "From Python to your first model",
+        "Online or in person, in a group or private",
+        "You finish with a real project of your own"
+      ],
+      "tags": "Python · AI · data"
+    }
+  ],
+  "home": {
+    "see": "See how",
+    "alsoTitle": "We also build",
+    "how": {
+      "title": "From the idea to a thing that works.",
+      "steps": [
+        {
+          "t": "A call",
+          "s": "We listen, and ask the hard questions early."
+        },
+        {
+          "t": "A written proposal",
+          "s": "The work, the price and the time, in writing. A deposit, then we start."
+        },
+        {
+          "t": "The build",
+          "s": "You see it while it is made, not only at the end."
+        },
+        {
+          "t": "Handover",
+          "s": "A thing that works. The code and the files are yours after the final payment."
+        }
+      ]
+    },
+    "faq": {
+      "title": "What people ask us.",
+      "items": [
+        {
+          "q": "How much does it cost?",
+          "a": "It depends on the thing. After a call we send a written proposal with the work, the price and the time, and you pay a deposit before we start."
+        },
+        {
+          "q": "How long does it take?",
+          "a": "A simple WhatsApp assistant can be ready in days; an app or a robot takes weeks. The time is written in the proposal."
+        },
+        {
+          "q": "Do you work with people outside Egypt?",
+          "a": "Yes. We work online with clients in the Gulf and the UK, in Arabic and English."
+        },
+        {
+          "q": "Who owns the code?",
+          "a": "You do, after the final payment. We hand over the code, the files and the designs."
+        },
+        {
+          "q": "I’m a student. Can you help with my graduation project?",
+          "a": "Yes, it is one of the things we do most. We build it with you and explain every part, so you can present it yourself."
+        },
+        {
+          "q": "How do the courses work?",
+          "a": "Online or in person, in a group or private. They start from Python and reach AI models, and you finish with a project."
+        }
+      ]
+    },
+    "close": {
+      "title": "What’s your idea?",
+      "lead": "Write it here in a sentence. It opens in WhatsApp, written, and we reply with questions, then a written proposal."
+    },
+    "also": [
+      "automations",
+      "apps-web",
+      "geo-seo",
+      "iot"
+    ]
+  },
+  "composer": {
+    "label": "Your idea, in a sentence, any way you like",
+    "note": "Opens in WhatsApp. Nothing is saved here.",
+    "send": "Send it on WhatsApp",
+    "prefix": "My idea:"
+  },
+  "pages": {
+    "solutions": {
+      "nav": "Solutions",
+      "meta": {
+        "title": "Solutions · AB Talos",
+        "description": "AI agents, automations, computer vision, IoT, robotics, apps and websites, GEO and SEO: what AB Talos designs and builds."
+      },
+      "title": "What we build.",
+      "lead": "Seven things, on their own or together. Most projects combine two or three: an assistant with a website, a device with an app."
+    },
+    "courses": {
+      "nav": "Courses",
+      "meta": {
+        "title": "Courses · AB Talos",
+        "description": "Python, data science, AI, robotics and web courses from AB Talos: online or in person, private or in a group, in Arabic or English, ending in a real project."
+      },
+      "title": "Learn it from the people who build it.",
+      "lead": "Courses built around real projects, in Arabic or English, online or in person, at your pace or your class’s."
+    },
+    "lab": {
+      "nav": "Lab",
+      "meta": {
+        "title": "Lab · AB Talos",
+        "description": "AB Talos Lab: the studio's own products, in research, drawn from the problems we keep meeting in client work."
+      },
+      "title": "Our own products start here.",
+      "lead": "Alongside client work we design things of our own. This is the first: a camera unit, designed part by part, to show how we work."
+    },
+    "about": {
+      "nav": "About",
+      "meta": {
+        "title": "About · AB Talos",
+        "description": "AB Talos is an engineering studio for intelligent things, named after Talos, the bronze automaton of Greek myth."
+      },
+      "title": "One line. No end.",
+      "lead": "An engineering studio in Egypt. We design the mind and build the body of intelligent things, and we stay with them until they work."
+    },
+    "contact": {
+      "nav": "Contact",
+      "meta": {
+        "title": "Contact · AB Talos",
+        "description": "Send AB Talos your idea on WhatsApp. We reply with questions, then a written proposal."
+      },
+      "title": "Tell us what it should do.",
+      "lead": "A sentence is enough. We reply with questions, then a written proposal with the work, the price and the time."
+    }
+  },
+  "detail": {
+    "idea": "The idea",
+    "for": "Who it is for",
+    "what": "What we build",
+    "how": "How it goes",
+    "stack": "What we build it with",
+    "faq": "Questions",
+    "related": "Often built with",
+    "back": "All solutions"
+  },
+  "solutionsPage": {
+    "open": "Open"
+  },
+  "coursesPage": {
+    "tracks": [
+      {
+        "name": "Python from zero",
+        "text": "The language behind most AI, learned by building small useful programs.",
+        "level": "Beginner"
+      },
+      {
+        "name": "Data science",
+        "text": "Clean, explore and explain real data, then build your first models.",
+        "level": "Intermediate"
+      },
+      {
+        "name": "AI and machine learning",
+        "text": "Train, test and deploy models for vision and language.",
+        "level": "Intermediate"
+      },
+      {
+        "name": "Robotics and IoT",
+        "text": "Boards, sensors and motors, programmed to do something real.",
+        "level": "All levels"
+      },
+      {
+        "name": "Web and apps",
+        "text": "Design and ship a working site or app, start to finish.",
+        "level": "All levels"
+      }
+    ],
+    "formats": {
+      "title": "However you learn best.",
+      "items": [
+        {
+          "k": "Online or in person",
+          "v": "Live sessions, recorded so you can come back to them."
+        },
+        {
+          "k": "Private or in a group",
+          "v": "One to one at your pace, or a group for a class or a team."
+        },
+        {
+          "k": "Arabic or English",
+          "v": "Taught in the language you think in."
+        }
+      ]
+    },
+    "tracksTitle": "The tracks.",
+    "project": {
+      "title": "Every course ends in a project.",
+      "text": "A program, a model, a device or a site that you built and can show. It is how we learned, and how we teach."
+    },
+    "ask": "Ask about a course",
+    "askMessage": "Hello AB Talos, I would like to ask about a course:",
+    "prices": "Dates, length and prices: [COURSE DETAILS]"
+  },
+  "labPage": {
+    "unit": {
+      "title": "Unit 01",
+      "lead": "A camera unit with a mind of its own: a sensor and lens, a processing board that runs the model on the device, a ring of light, a graphite housing and a mount. Scroll to open it.",
+      "note": "Unit 01 is a design study by AB Talos, made to show how we work. It is not a product for sale.",
+      "parts": [
+        "Lens and sensor: the eye",
+        "Processing board: the mind, on the device",
+        "Ring of 12 LEDs: its own light",
+        "Housing and mount: the body"
+      ]
+    },
+    "views": {
+      "title": "The same thing, four ways.",
+      "items": [
+        {
+          "t": "Built",
+          "s": "Graphite aluminium, coated glass, steel.",
+          "img": "unit-open"
+        },
+        {
+          "t": "Heat",
+          "s": "Where it runs warm: what an IoT sensor watches.",
+          "img": "unit-thermal"
+        },
+        {
+          "t": "Space",
+          "s": "A point cloud: how a robot finds it.",
+          "img": "unit-points"
+        },
+        {
+          "t": "Drawn",
+          "s": "Every part, so it can be made again.",
+          "img": "unit-drawing"
+        }
+      ]
+    },
+    "why": {
+      "title": "Why a lab.",
+      "text": "Client work shows us the same problems again and again. Some deserve a product of their own: built once, done properly, and used by many. The lab is where we take those problems further than one project can."
+    },
+    "areas": {
+      "title": "What we are looking at.",
+      "items": [
+        {
+          "k": "Assistive devices",
+          "v": "Things that see and speak for people who cannot."
+        },
+        {
+          "k": "Classroom robots",
+          "v": "Robots that teach programming and electronics by being built."
+        },
+        {
+          "k": "Agents for small businesses",
+          "v": "An assistant a shop or a clinic can set up in an afternoon."
+        }
+      ]
+    },
+    "status": "In research. We will show it when it works."
+  },
+  "aboutPage": {
+    "line": {
+      "title": "Why one line.",
+      "text": "Our mark is one line that draws the A, crosses itself once and draws the B. The line is Talos’s single vein. The crossing is where an idea becomes a working thing. And it never ends: Talos walked his island every day, and we stay with what we build after it is delivered."
+    },
+    "name": {
+      "title": "Why Talos.",
+      "text": "In the old Greek stories, Talos was a giant of bronze who guarded an island: a body that moved and a mind that decided. Many call him the first robot. We build the modern kind: software that thinks, inside things that act."
+    },
+    "principles": {
+      "title": "How we hold ourselves.",
+      "items": [
+        {
+          "k": "Build the whole thing",
+          "v": "The model, the board, the body and the app, designed together."
+        },
+        {
+          "k": "Say what is possible",
+          "v": "An honest answer at the start saves months later."
+        },
+        {
+          "k": "Show it working",
+          "v": "Regular demos of the real thing, not slides about it."
+        },
+        {
+          "k": "Hand over everything",
+          "v": "Source code and documentation are yours after the final payment."
+        }
+      ]
+    },
+    "team": {
+      "title": "A small team that covers every layer.",
+      "text": "AI and machine learning, embedded systems and electronics, 3D design and printing, web and mobile, and teaching. Based in Egypt, working with clients in the Gulf and the UK.",
+      "people": "[TEAM NAMES, ROLES AND PHOTOS]"
+    }
+  },
+  "contactPage": {
+    "first": "The fastest way is WhatsApp.",
+    "email": "Email",
+    "next": "What happens next"
+  },
+  "solutions": {
+    "ai-agents": {
+      "name": "AI agents",
+      "short": "Assistants that answer on WhatsApp and the web, book, take payments and hand over to a person.",
+      "img": "assistant"
+    },
+    "automations": {
+      "name": "AI automations",
+      "short": "Workflows that move the work between your tools, so nobody copies data by hand again.",
+      "img": "flow"
+    },
+    "computer-vision": {
+      "name": "Computer vision",
+      "short": "Models that recognise money, faces, products, places and defects, small enough to run on a camera.",
+      "img": "device"
+    },
+    "iot": {
+      "name": "IoT and devices",
+      "short": "Sensors and devices that measure, report and act, with the dashboard that shows it.",
+      "img": "device-side"
+    },
+    "robotics": {
+      "name": "Robotics",
+      "short": "Robots designed in 3D, printed, wired and programmed in-house, with speech and vision.",
+      "img": "robot"
+    },
+    "apps-web": {
+      "name": "Apps and websites",
+      "short": "Mobile apps and fast websites in Arabic and English, with the AI built in.",
+      "img": "app"
+    },
+    "geo-seo": {
+      "name": "GEO and SEO",
+      "short": "So Google and AI assistants find you, trust you and name you.",
+      "img": "geo"
+    }
+  },
+  "details": {
+    "solutions": {
+      "ai-agents": {
+        "meta": {
+          "title": "AI agents · AB Talos",
+          "description": "AI agents that answer customers on WhatsApp and the web, book appointments, take deposits and hand over to people, in Arabic and English."
+        },
+        "title": "AI agents that do real work.",
+        "lead": "Assistants that answer your customers on WhatsApp and the web, in Arabic and English, book and take payments, and hand over to a person when they should.",
+        "idea": "I run a clinic. I want it to answer patients at night and book them in.",
+        "for": "Clinics, real estate, shops, schools: anyone whose customers write at all hours.",
+        "what": [
+          "Answers from your own documents and past conversations.",
+          "Books, moves and confirms appointments in your calendar.",
+          "Sends payment links and confirms once the deposit is paid.",
+          "Hands the conversation to a person, with the context, when it should."
+        ],
+        "how": [
+          "We read your real conversations to learn what people ask.",
+          "We connect the agent to your knowledge, calendar and payments.",
+          "We test it on real questions before it meets a customer.",
+          "We launch, watch the conversations and improve it."
+        ],
+        "stack": "Large language models · RAG · WhatsApp Business · Chatwoot · n8n · Python",
+        "faq": [
+          {
+            "q": "Will it make things up?",
+            "a": "It answers from your material, and when it is not sure it hands the conversation to a person instead of guessing."
+          },
+          {
+            "q": "Does it speak Egyptian Arabic?",
+            "a": "Yes, and English, and it answers in the language the customer writes in."
+          }
+        ],
+        "related": [
+          "automations",
+          "geo-seo"
+        ]
+      },
+      "automations": {
+        "meta": {
+          "title": "AI automations · AB Talos",
+          "description": "Workflows that connect WhatsApp, calendars, payments, CRMs and sheets, with AI steps that read and decide, built by AB Talos."
+        },
+        "title": "Work that moves itself.",
+        "lead": "Workflows that carry the work between your tools: a message becomes a booking, a booking becomes a payment, a payment becomes a record, with AI steps where a person used to read and decide.",
+        "idea": "Every order that comes in on WhatsApp, someone copies into a sheet by hand.",
+        "for": "Teams that copy the same data between WhatsApp, sheets, calendars and systems every day.",
+        "what": [
+          "Connects WhatsApp, email, forms, calendars, payments and sheets.",
+          "Reads messages and documents and decides the next step.",
+          "Creates records, sends reminders and follows up on time.",
+          "Tells a person only when a person is needed."
+        ],
+        "how": [
+          "We map the work as it happens today, step by step.",
+          "We find the steps a machine can do and the ones a person keeps.",
+          "We build the workflow and test it on real cases.",
+          "We hand it over with a simple way to change it later."
+        ],
+        "stack": "n8n · webhooks · REST APIs · large language models · WhatsApp Business · Google Workspace",
+        "faq": [
+          {
+            "q": "Do we need to change our tools?",
+            "a": "Usually not. We connect the tools you already use."
+          },
+          {
+            "q": "What happens when something fails?",
+            "a": "The workflow stops safely and tells a person, with what went wrong."
+          }
+        ],
+        "related": [
+          "ai-agents",
+          "apps-web"
+        ]
+      },
+      "computer-vision": {
+        "meta": {
+          "title": "Computer vision · AB Talos",
+          "description": "Computer vision models that recognise money, faces, products, places and defects, trained on your cases and deployed on cameras, phones and boards."
+        },
+        "title": "Machines that see.",
+        "lead": "Models that recognise money, faces, products, places and defects, trained on your cases and small enough to run on a camera.",
+        "idea": "I want a device in the car that wakes the driver if he falls asleep.",
+        "for": "Assistive devices, factories, shops, driver safety, museums and tourism.",
+        "what": [
+          "Recognises objects, faces, banknotes and places in real time.",
+          "Counts, measures and flags what a person would have to check.",
+          "Runs on the device: a camera board, a Raspberry Pi or a phone.",
+          "Speaks or shows the result where it is needed."
+        ],
+        "how": [
+          "We collect and label images from your real setting.",
+          "We train and compress the model for the hardware.",
+          "We test it in the light and the mess of the real place.",
+          "We deploy it and measure how often it is right."
+        ],
+        "stack": "PyTorch · TensorFlow Lite · OpenCV · YOLO · ESP32-CAM · Raspberry Pi",
+        "faq": [
+          {
+            "q": "Does it need the internet?",
+            "a": "Not always. Many models run on the device itself, so it keeps working offline."
+          },
+          {
+            "q": "How many images do you need?",
+            "a": "It depends on the task; we often start from a few hundred real photos from your place and grow from there."
+          }
+        ],
+        "related": [
+          "iot",
+          "robotics"
+        ]
+      },
+      "iot": {
+        "meta": {
+          "title": "IoT and devices · AB Talos",
+          "description": "Connected devices and sensors that measure, report and act, with dashboards and alerts, designed and built by AB Talos."
+        },
+        "title": "Devices that report back.",
+        "lead": "Sensors and devices that measure, report and act, with the dashboard and the alerts that make the readings useful.",
+        "idea": "I want to know the fridge in the shop stopped before the stock goes bad.",
+        "for": "Factories, farms, buildings, labs and homes.",
+        "what": [
+          "Measures temperature, motion, power, vibration and more.",
+          "Sends readings to a dashboard you can open anywhere.",
+          "Raises alerts before something fails.",
+          "Switches things on and off, on a schedule or a rule."
+        ],
+        "how": [
+          "We choose the sensors and the board for the place.",
+          "We design and print the enclosure and wire it.",
+          "We write the firmware and the dashboard.",
+          "We install, test and hand it over."
+        ],
+        "stack": "ESP32 · Raspberry Pi · sensors · MQTT · dashboards · 3D printed enclosures",
+        "faq": [
+          {
+            "q": "What if the Wi-Fi drops?",
+            "a": "Devices keep their readings and send them when the connection comes back."
+          },
+          {
+            "q": "Can it control machines?",
+            "a": "Yes, within safe limits that we agree on and test with you."
+          }
+        ],
+        "related": [
+          "computer-vision",
+          "automations"
+        ]
+      },
+      "robotics": {
+        "meta": {
+          "title": "Robotics · AB Talos",
+          "description": "Robots designed, 3D printed, wired and programmed by AB Talos, with speech, vision and remote control."
+        },
+        "title": "Robots, from the first sketch.",
+        "lead": "From the first sketch to a working machine: 3D design, printing, electronics, firmware, and the AI that runs it.",
+        "idea": "My graduation project is a robot that talks to people.",
+        "for": "Universities, schools, exhibitions, research teams and industry.",
+        "what": [
+          "Talking robots for halls, exhibitions and classrooms.",
+          "Prototypes and research platforms for universities.",
+          "Robots that see, listen and speak.",
+          "Machines that split for transport and reassemble on site."
+        ],
+        "how": [
+          "We design the body in 3D and split it for printing.",
+          "We print, assemble and wire it in our workshop.",
+          "We write the firmware and connect the AI: speech, vision, control.",
+          "We test, document and hand it over working."
+        ],
+        "stack": "Raspberry Pi · ESP32 · Arduino · motors and servos · 3D printing · Python · C++",
+        "faq": [
+          {
+            "q": "Can you build to our design?",
+            "a": "Yes. We can engineer and build a robot from your design, or design it with you."
+          },
+          {
+            "q": "Who maintains it?",
+            "a": "We document every part, and we can support it after handover."
+          }
+        ],
+        "related": [
+          "computer-vision",
+          "iot"
+        ]
+      },
+      "apps-web": {
+        "meta": {
+          "title": "Apps and websites · AB Talos",
+          "description": "Mobile apps and websites with AI built in, in Arabic and English, designed and built by AB Talos."
+        },
+        "title": "Apps and websites with a mind.",
+        "lead": "Mobile apps and fast websites in Arabic and English, with the AI built in: chat, recognition, planning.",
+        "idea": "I want an app that guides tourists around Luxor and answers their questions.",
+        "for": "Tourism, healthcare, education, shops and services.",
+        "what": [
+          "Mobile apps with chat, recognition and planning built in.",
+          "Fast websites in Arabic and English.",
+          "Bookings, payments and accounts.",
+          "Dashboards for your team."
+        ],
+        "how": [
+          "We agree first on what the product will do.",
+          "We design the screens and test them with users.",
+          "We build, connect the AI and the data, and launch.",
+          "We measure what people use, and improve it."
+        ],
+        "stack": "Next.js · React · mobile frameworks · Python APIs · WordPress",
+        "faq": [
+          {
+            "q": "Arabic and English?",
+            "a": "Both, designed for each language, not mirrored."
+          },
+          {
+            "q": "Can you take over an existing site?",
+            "a": "Yes. We start by looking at what you have, then tell you honestly what to keep."
+          }
+        ],
+        "related": [
+          "geo-seo",
+          "ai-agents"
+        ]
+      },
+      "geo-seo": {
+        "meta": {
+          "title": "GEO and SEO · AB Talos",
+          "description": "SEO and GEO from AB Talos: so Google and AI assistants find your business, trust it and name it in their answers."
+        },
+        "title": "Be the answer, not a link.",
+        "lead": "People now ask AI assistants as often as they search. We make sure both find you, trust you and name you.",
+        "idea": "When someone asks ChatGPT for the best clinic in Cairo, I want it to say mine.",
+        "for": "Clinics, professionals, shops and services that win customers by being found.",
+        "what": [
+          "Fixes the technical basics: speed, structure, languages.",
+          "Writes pages that answer what people actually ask.",
+          "Makes your facts clear to search engines and AI assistants.",
+          "Tracks where you appear, and improves it."
+        ],
+        "how": [
+          "We check where you appear today, in search and in AI answers.",
+          "We fix the site and the facts about you across the web.",
+          "We publish the pages people and assistants are looking for.",
+          "We measure and adjust every month."
+        ],
+        "stack": "Technical SEO · structured data · content · Search Console · AI answer checks",
+        "faq": [
+          {
+            "q": "What is GEO?",
+            "a": "Generative engine optimisation: making AI assistants understand your business well enough to recommend it."
+          },
+          {
+            "q": "How soon will it work?",
+            "a": "Technical fixes help within weeks; content and reputation build over months."
+          }
+        ],
+        "related": [
+          "apps-web",
+          "ai-agents"
+        ]
+      }
+    }
+  },
+  "alt": {
+    "assistant": "A phone showing a clinic’s WhatsApp assistant booking a visit at night",
+    "robot": "A white desk robot with a black glass face and two soft eyes",
+    "device": "A small graphite camera unit with a ring of lights around its lens",
+    "device-side": "The graphite camera unit from the side, its cable and mounting bracket",
+    "course": "A laptop open on session 1 of an AI course, Python code and a chart",
+    "app": "A phone showing a tourist guide app pointed at a temple",
+    "flow": "A laptop showing an automation: a WhatsApp order becomes a sheet row, an invoice and a reply",
+    "geo": "A laptop showing an AI assistant’s answer that names a clinic"
+  }
+}
