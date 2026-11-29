@@ -6,6 +6,7 @@ import type { Locale } from '@/i18n/locales';
 import { getMessages, pageCopy } from '@/i18n/messages';
 import { PageHead } from '@/site/blocks';
 import { Img } from '@/site/img';
+import sequences from '@/site/sequences.json';
 import { Shell } from '@/site/shell';
 
 export function Lab({ locale }: { locale: Locale }) {
@@ -15,7 +16,7 @@ export function Lab({ locale }: { locale: Locale }) {
   return (
     <Shell locale={locale} path="/lab">
       <PageHead title={p.title} lead={p.lead} />
-      <Sequence id="unit" count={60} dir="/seq/unit" acts={[0]} poster={<Img name="unit-hero" alt={l.unit.lead} sizes="100vw" priority />}>
+      <Sequence id="unit" className="dark" count={sequences.arm} dir="/seq/arm" acts={[0]} poster={<Img name="arm-apart" alt={m.alt.exploded} sizes="100vw" priority />}>
         <div className="seq-copy">
           <div className="wrap">
             <div>

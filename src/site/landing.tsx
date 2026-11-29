@@ -1,27 +1,26 @@
-// Home, direction A: "the idea becomes a thing". 1: one scene, told once: four ideas in their owners'
-// words, each becoming the thing we built (a held scene on wide screens, four steps on a phone).
-// 2: one statement (why one team), then what else we build, as pictures. 3: how it goes. 4: what people ask. The footer closes with the composer.
-// The logo is the header's alone: nothing below repeats it.
-import { IdeaScene } from '@/components/idea-scene';
+// Home: the hall. Every picture on the page comes from one scene (3d/build_hall.py).
+// 0: the film, scrubbed by scroll (software, hardware, one team). 1: the hall whole, its three stations
+// pinned. 2: each station, the same layout three times, its lines linking to the solution pages; the
+// body's picture wipes from drawing to real. 3: how it goes. 4: what people ask. The footer closes
+// every page at the hall's empty station. The logo is the header's alone: nothing below repeats it.
+import { HallFilm } from '@/components/hall-film';
+import { Wipe } from '@/components/wipe';
 import type { Locale } from '@/i18n/locales';
 import { pathFor } from '@/i18n/locales';
 import { getMessages } from '@/i18n/messages';
 import { jsonLd, Questions, Steps, Thing } from '@/site/blocks';
 import { SITE_URL } from '@/site/env';
-import { Img } from '@/site/img';
 import { Shell } from '@/site/shell';
+import sequences from '@/site/sequences.json';
 
-// Each thing at work: the states that play before its finished picture (see idea-scene.tsx).
-const STATES: Record<string, string[]> = {
-  assistant: ['assistant-s1', 'assistant-s2', 'assistant-s3', 'assistant-s4'],
-  device: ['device-off'],
-  course: ['course-s2', 'course-s3'],
-};
-const SIZES = '(min-width: 761px) 50vw, 100vw';
+// where the three stations stand in the wide picture, in percent (left, top of the pin)
+const PINS: Record<string, [number, number]> = { mind: [18.5, 30], body: [50, 44], eyes: [81.5, 32] };
+const SIZES = '(min-width: 861px) 55vw, 100vw';
 
 export function Landing({ locale }: { locale: Locale }) {
   const m = getMessages(locale);
   const h = m.home;
+  const hall = m.hall;
   const site = SITE_URL;
   const org = {
     '@context': 'https://schema.org',
@@ -35,61 +34,104 @@ export function Landing({ locale }: { locale: Locale }) {
   };
   return (
     <Shell locale={locale} path="/">
-      <IdeaScene
-        title={m.hero.title}
-        lead={m.hero.lead}
-        see={h.see}
-        pick={m.hero.pick}
-        steps={m.ideas.map((it) => ({ who: it.who, idea: it.idea, thing: it.thing, what: it.what, href: pathFor(locale, it.href) }))}
-        look={{ step: 1, count: 25, dir: '/seq/look' }}
-        pictures={m.ideas.map((it, i) =>
-          [...(STATES[it.img] ?? []), it.img].map((name, k, all) =>
-            k === all.length - 1 ? (
-              <Thing key={name} locale={locale} name={name} sizes={SIZES} priority={i === 0} />
-            ) : (
-              <Img key={name} name={name} alt="" sizes={SIZES} />
-            ),
-          ),
-        )}
+      <HallFilm
+        words={hall.words}
+        sub={hall.sub}
+        beats={hall.beats}
+        count={sequences.hall}
+        poster={<Thing locale={locale} name="hall-end" sizes="100vw" priority />}
       />
 
-      <section className="sec wrap statement">
-        <p>{h.statement}</p>
-      </section>
-
-      <section className="sec wrap" style={{ paddingTop: 0 }}>
-        <div className="sec-head">
-          <h2 className="display">{h.alsoTitle}</h2>
-          <a className="link" href={pathFor(locale, '/solutions')}>
-            {m.pages.solutions.nav} <span className="arrow">→</span>
-          </a>
+      <section className="sec wrap">
+        <div className="roof">
+          <div>
+            <span className="lab">
+              <b>00</b>
+              <em>{hall.roof.k}</em>
+            </span>
+            <h2 className="h2 split">
+              {hall.roof.a} <span>{hall.roof.b}</span>
+            </h2>
+          </div>
+          <p className="lead">{hall.roof.text}</p>
         </div>
-        <div className="tiles">
-          {h.also.map((s) => {
-            const sol = m.solutions[s as keyof typeof m.solutions];
-            return (
-              <a key={s} className="tile" href={pathFor(locale, `/solutions/${s}`)}>
-                <span className="tile-pic">
-                  <Thing locale={locale} name={sol.img} sizes="(min-width: 761px) 50vw, 100vw" />
-                </span>
-                <span className="tile-text">
-                  <b>{sol.name}</b>
-                  <span>{sol.short}</span>
-                </span>
-              </a>
-            );
-          })}
+        <div className="plate map">
+          <Thing locale={locale} name="wide" sizes="(min-width: 1440px) 1360px, 100vw" />
+          {hall.stations.map((s, i) => (
+            <a key={s.id} className="pin" href={`#${s.id}`} style={{ left: `${PINS[s.id][0]}%`, top: `${PINS[s.id][1]}%` }}>
+              <span className="lab">
+                <b>0{i + 1}</b>
+                <em>{s.name}</em>
+              </span>
+            </a>
+          ))}
         </div>
       </section>
 
-      <section className="sec wrap" style={{ paddingTop: 0 }}>
+      <section className="wrap stations">
+        {hall.stations.map((s, i) => (
+          <article key={s.id} className="station" id={s.id}>
+            {s.id === 'body' ? (
+              <Wipe
+                real={<Thing locale={locale} name="arm" sizes={SIZES} />}
+                drawing={<img src="/photos/arm-lines.webp" alt="" loading="lazy" decoding="async" draggable={false} />}
+                realLabel={hall.wipe.real}
+                drawLabel={hall.wipe.draw}
+                label={hall.wipe.label}
+              />
+            ) : (
+              <div className="plate">
+                <Thing locale={locale} name={s.img} sizes={SIZES} />
+              </div>
+            )}
+            <div>
+              <span className="lab">
+                <b>0{i + 1}</b>
+                <em>{s.name}</em>
+              </span>
+              <h2 className="h2 split">
+                {s.a} <span>{s.b}</span>
+              </h2>
+              <p className="lead">{s.text}</p>
+              <ul className="list">
+                {s.list.map((x, j) => {
+                  const slug = (x as { slug?: string }).slug;
+                  return (
+                    <li key={x.t}>
+                      <i>{String.fromCharCode(97 + j)}</i>
+                      {slug ? (
+                        <a href={pathFor(locale, `/solutions/${slug}`)}>
+                          {x.t} <span className="arrow">→</span>
+                        </a>
+                      ) : (
+                        <span>{x.t}</span>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+              {s.id === 'body' ? <p className="note">{hall.wipe.note}</p> : null}
+            </div>
+          </article>
+        ))}
+      </section>
+
+      <section className="sec wrap">
         <div className="sec-head">
-          <h2 className="display">{h.how.title}</h2>
+          <div>
+            <span className="lab">
+              <b>04</b>
+              <em>{hall.how.k}</em>
+            </span>
+            <h2 className="h2 split">
+              {hall.how.a} <span>{hall.how.b}</span>
+            </h2>
+          </div>
         </div>
         <Steps locale={locale} />
       </section>
 
-      <section className="sec wrap">
+      <section className="sec wrap" style={{ paddingTop: 0 }}>
         <Questions title={h.faq.title} items={h.faq.items} />
       </section>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(org) }} />

@@ -1,27 +1,35 @@
-// The last screen of every page: "What's your idea?" and the composer (the one action, written, into
-// WhatsApp), then a quiet strip: the lockup, the pages, where we work, email, the language, the legal
+// The last screen of every page: the hall's empty station. What the visitor writes in the composer
+// drafts a frame of light over the plinth, then opens in WhatsApp. Then a quiet strip: the lockup, the pages, where we work, email, the language, the legal
 // line. No picture, no link farm.
 import { Composer } from '@/components/composer';
+import { DraftCanvas } from '@/components/draft-canvas';
 import { Ph } from '@/components/placeholder';
 import { otherLocale, pathFor, type Locale } from '@/i18n/locales';
 import { getMessages, pageCopy } from '@/i18n/messages';
+import { Thing } from '@/site/blocks';
 import { Lockup } from '@/site/logo';
+import sequences from '@/site/sequences.json';
 import { pages } from '@/site/pages';
 
 export function Footer({ locale, path, close = true }: { locale: Locale; path: string; close?: boolean }) {
   const m = getMessages(locale);
   const other = otherLocale(locale);
   return (
-    <footer>
+    <footer className="dark">
       {close ? (
-        <section className="close sec" id="send">
-          <div className="wrap two">
-            <div>
-              <h2 className="display">{m.home.close.title}</h2>
-              <p className="lead" style={{ marginTop: 24 }}>
-                {m.home.close.lead}
-              </p>
-            </div>
+        <section className="last" id="send">
+          <div className="last-poster">
+            <Thing locale={locale} name="draft" sizes="100vw" />
+          </div>
+          <DraftCanvas count={sequences.draft} />
+          <div className="wrap last-in">
+            <span className="lab">
+              <em>{m.hall.close.k}</em>
+            </span>
+            <h2 className="h2 split">
+              {m.hall.close.a} <span>{m.hall.close.b}</span>
+            </h2>
+            <p className="lead">{m.home.close.lead}</p>
             <Composer
               label={m.composer.label}
               note={m.composer.note}

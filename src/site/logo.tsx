@@ -44,14 +44,15 @@ export function DrawingSymbol({ className }: { className?: string }) {
 /**
  * The header lockup on the home page: the symbol's line draws itself, then the filled outline and the
  * word TALOS arrive (the guide's MOTION rule). The word's outlines are read from the supplied SVG at
- * build time, never retyped. Without motion it is simply the lockup.
+ * build time, never retyped. Without motion, or with draw={false} (inner pages), it is simply the lockup.
+ * Drawn in currentColor, so it is ink on paper and white over the hall.
  */
-export function DrawingLockup({ height = 24 }: { height?: number }) {
+export function DrawingLockup({ height = 24, draw = true }: { height?: number; draw?: boolean }) {
   const svg = readFileSync(join(process.cwd(), 'public', 'brand', 'abtalos-lockup-white.svg'), 'utf8');
   const paths = Array.from(svg.matchAll(/<path[^>]* d="([^"]+)"/g)).map((m) => m[1]);
   return (
-    <svg viewBox={`1.38 -2 ${LOCKUP_W} ${LOCKUP_H}`} height={height} width={Math.round((height * LOCKUP_W) / LOCKUP_H)} className="lockup symbol-draw" role="img" aria-label="AB Talos" fill="currentColor" style={{ overflow: 'visible' }}>
-      <path className="line" pathLength={1} d={LOOP_FINAL} fill="none" stroke="currentColor" strokeWidth={13.5} strokeLinejoin="round" />
+    <svg viewBox={`1.38 -2 ${LOCKUP_W} ${LOCKUP_H}`} height={height} width={Math.round((height * LOCKUP_W) / LOCKUP_H)} className={draw ? 'lockup symbol-draw' : 'lockup'} role="img" aria-label="AB Talos" fill="currentColor" style={{ overflow: 'visible' }}>
+      {draw ? <path className="line" pathLength={1} d={LOOP_FINAL} fill="none" stroke="currentColor" strokeWidth={13.5} strokeLinejoin="round" /> : null}
       <path className="fill" d={paths[0]} />
       <g className="word">
         {paths.slice(1).map((d, i) => (

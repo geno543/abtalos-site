@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "AB Talos · Got an idea? We build it.",
-    "description": "AB Talos is an engineering studio in Egypt. We build AI assistants, automations, apps, websites, devices and robots for people with an idea, and we teach the skills behind them."
+    "title": "AB Talos · Software. Hardware. One team.",
+    "description": "AB Talos is an engineering studio in Egypt that builds for small and medium businesses: AI assistants, automations, apps and websites, camera and sensor systems, devices and robots. We also teach the skills behind them."
   },
   "brand": {
     "name": "AB Talos",
@@ -32,68 +32,130 @@
     "lead": "The link may be old. The rest of the studio is one click away.",
     "back": "Back to the home page"
   },
-  "hero": {
-    "title": "Got an idea? We build it.",
-    "lead": "Here is what people bring us, and what we build for them.",
-    "pick": "Which one are you?"
-  },
-  "ideas": [
-    {
-      "who": "Business owner",
-      "idea": "I run a clinic. I want it to answer patients at night and book them in.",
-      "thing": "A WhatsApp assistant",
-      "img": "assistant",
-      "href": "/solutions/ai-agents",
-      "what": [
-        "Answers in the customer’s own language, Arabic or English",
-        "Books the visit and sends the payment link",
-        "Hands the hard questions to someone on your team"
-      ],
-      "tags": "AI agents · automations"
+  "hall": {
+    "words": [
+      "Software.",
+      "Hardware.",
+      "One team."
+    ],
+    "sub": "An engineering studio that builds software that thinks and machines that move, for small and medium businesses.",
+    "beats": [
+      {
+        "k": "the hall",
+        "p": "Scroll, and the lights come on."
+      },
+      {
+        "k": "software",
+        "p": "First the idea is drawn."
+      },
+      {
+        "k": "hardware",
+        "p": "Then it is built, part by part."
+      },
+      {
+        "k": "one team",
+        "p": "Then it works."
+      }
+    ],
+    "roof": {
+      "k": "the hall",
+      "a": "Everything your business needs,",
+      "b": "under one roof.",
+      "text": "A mind that thinks, a body that moves, an eye that sees. When one team builds all three, they work together from day one, and you are not the go-between for three vendors."
     },
-    {
-      "who": "Student",
-      "idea": "My graduation project is a robot that talks to people.",
-      "thing": "A graduation-project robot",
-      "img": "robot",
-      "href": "/solutions/robotics",
-      "what": [
-        "3D design and a print for every part",
-        "Electronics, a voice and a face that reacts",
-        "A model that understands and answers in Arabic"
-      ],
-      "tags": "robotics · gen AI"
+    "stations": [
+      {
+        "id": "mind",
+        "img": "mind",
+        "name": "Mind",
+        "a": "Software that works",
+        "b": "while you sleep.",
+        "text": "An assistant that answers your customers and books them in, and work that moves between your tools with no one copying it by hand.",
+        "list": [
+          {
+            "t": "AI agents and assistants on WhatsApp and your site",
+            "slug": "ai-agents"
+          },
+          {
+            "t": "Automations between the tools you already use",
+            "slug": "automations"
+          },
+          {
+            "t": "Apps and websites in two languages",
+            "slug": "apps-web"
+          },
+          {
+            "t": "Found on Google and in AI answers",
+            "slug": "geo-seo"
+          }
+        ]
+      },
+      {
+        "id": "body",
+        "img": "arm",
+        "name": "Body",
+        "a": "Hardware designed",
+        "b": "from the first screw.",
+        "text": "3D design, printing, electronics and firmware. From the first sketch to a working machine.",
+        "list": [
+          {
+            "t": "Robots and machines",
+            "slug": "robotics"
+          },
+          {
+            "t": "Custom devices and electronics"
+          },
+          {
+            "t": "3D design and printing"
+          },
+          {
+            "t": "Firmware and control"
+          }
+        ]
+      },
+      {
+        "id": "eyes",
+        "img": "eyes",
+        "name": "Eyes",
+        "a": "Cameras and sensors",
+        "b": "that see what you can’t.",
+        "text": "They count, they check, and they warn you before the problem grows. The model runs on the device itself.",
+        "list": [
+          {
+            "t": "Computer vision for counting and inspection",
+            "slug": "computer-vision"
+          },
+          {
+            "t": "Sensors and IoT",
+            "slug": "iot"
+          },
+          {
+            "t": "Alerts, and one board with every number"
+          }
+        ]
+      }
+    ],
+    "wipe": {
+      "draw": "drawing",
+      "real": "real",
+      "note": "Drag across the picture: from the drawing to the real thing. This arm is a design study of ours, made to show how we work.",
+      "label": "From the drawing to the real thing"
     },
-    {
-      "who": "Someone with an idea",
-      "idea": "I want a device in the car that wakes the driver if he falls asleep.",
-      "thing": "A device for your idea",
-      "img": "device",
-      "href": "/solutions/computer-vision",
-      "what": [
-        "A small camera and a model that sees the eyes closing",
-        "A sound and light alert before anything happens",
-        "A housing designed and printed to fit the car"
-      ],
-      "tags": "computer vision · IoT"
+    "how": {
+      "k": "how we work",
+      "a": "Four steps,",
+      "b": "and everything in writing."
     },
-    {
-      "who": "Learner",
-      "idea": "I want to learn AI from scratch.",
-      "thing": "Courses",
-      "img": "course",
-      "href": "/courses",
-      "what": [
-        "From Python to your first model",
-        "Online or in person, in a group or private",
-        "You finish with a real project of your own"
-      ],
-      "tags": "Python · AI · data"
+    "faq": {
+      "k": "questions"
+    },
+    "close": {
+      "k": "the next station",
+      "a": "This station is empty.",
+      "b": "It is waiting for your idea."
     }
-  ],
+  },
   "home": {
-    "see": "See how",
-    "alsoTitle": "We also build",
     "how": {
       "title": "From the idea to a thing that works.",
       "steps": [
@@ -146,15 +208,14 @@
     },
     "close": {
       "title": "What’s your idea?",
-      "lead": "Write it here in a sentence. It opens in WhatsApp, written, and we reply with questions, then a written proposal."
+      "lead": "Write it in a sentence and watch the frame being drawn. It opens in WhatsApp, written. We reply with questions, then a written proposal."
     },
     "also": [
       "automations",
       "apps-web",
       "geo-seo",
       "iot"
-    ],
-    "statement": "Most teams build the software or the hardware. We build both, so the parts fit."
+    ]
   },
   "composer": {
     "label": "Your idea, in a sentence, any way you like",
@@ -188,7 +249,7 @@
         "description": "AB Talos Lab: the studio's own products, in research, drawn from the problems we keep meeting in client work."
       },
       "title": "Our own products start here.",
-      "lead": "Alongside client work we design things of our own. This is the first: a camera unit, designed part by part, to show how we work."
+      "lead": "Alongside client work we design things of our own. This is the first: a six-joint arm, designed part by part, to show how we work."
     },
     "about": {
       "nav": "About",
@@ -278,38 +339,38 @@
   },
   "labPage": {
     "unit": {
-      "title": "Unit 01",
-      "lead": "A camera unit with a mind of its own: a sensor and lens, a processing board that runs the model on the device, a ring of light, a graphite housing and a mount. Scroll to open it.",
-      "note": "Unit 01 is a design study by AB Talos, made to show how we work. It is not a product for sale.",
+      "title": "Arm 01",
+      "lead": "A six-joint arm with a mind of its own: the path is planned in software first, then the arm draws it in the air with light. Scroll to assemble it.",
+      "note": "Arm 01 is a design study by AB Talos, made to show how we work. It is not a product for sale.",
       "parts": [
-        "Lens and sensor: the eye",
-        "Processing board: the mind, on the device",
-        "Ring of 12 LEDs: its own light",
-        "Housing and mount: the body"
+        "Base and column: the footing",
+        "Shoulder and elbow: the reach",
+        "Wrist: the precision",
+        "Pen and light: the trace"
       ]
     },
     "views": {
       "title": "The same thing, four ways.",
       "items": [
         {
-          "t": "Built",
-          "s": "Graphite aluminium, coated glass, steel.",
-          "img": "unit-open"
+          "t": "Apart",
+          "s": "Every joint on its own, before it closes.",
+          "img": "exploded"
         },
         {
-          "t": "Heat",
-          "s": "Where it runs warm: what an IoT sensor watches.",
-          "img": "unit-thermal"
+          "t": "Working",
+          "s": "Drawing the path the software planned.",
+          "img": "arm"
         },
         {
-          "t": "Space",
-          "s": "A point cloud: how a robot finds it.",
-          "img": "unit-points"
+          "t": "Close up",
+          "s": "Black aluminium, a steel cap on every joint.",
+          "img": "joint"
         },
         {
           "t": "Drawn",
           "s": "Every part, so it can be made again.",
-          "img": "unit-drawing"
+          "img": "arm-drawing"
         }
       ]
     },
@@ -381,7 +442,7 @@
     "ai-agents": {
       "name": "AI agents",
       "short": "Assistants that answer on WhatsApp and the web, book, take payments and hand over to a person.",
-      "img": "assistant"
+      "img": "chat"
     },
     "automations": {
       "name": "AI automations",
@@ -391,22 +452,22 @@
     "computer-vision": {
       "name": "Computer vision",
       "short": "Models that recognise money, faces, products, places and defects, small enough to run on a camera.",
-      "img": "device"
+      "img": "eyes"
     },
     "iot": {
       "name": "IoT and devices",
       "short": "Sensors and devices that measure, report and act, with the dashboard that shows it.",
-      "img": "device-side"
+      "img": "sensors"
     },
     "robotics": {
       "name": "Robotics",
       "short": "Robots designed in 3D, printed, wired and programmed in-house, with speech and vision.",
-      "img": "robot"
+      "img": "arm"
     },
     "apps-web": {
       "name": "Apps and websites",
       "short": "Mobile apps and fast websites in Arabic and English, with the AI built in.",
-      "img": "app"
+      "img": "web"
     },
     "geo-seo": {
       "name": "GEO and SEO",
@@ -678,13 +739,19 @@
     }
   },
   "alt": {
-    "assistant": "A phone showing a clinic’s WhatsApp assistant booking a visit at night",
-    "robot": "A white desk robot with a black glass face and two soft eyes",
-    "device": "A small graphite camera unit with a ring of lights around its lens",
-    "device-side": "The graphite camera unit from the side, its cable and mounting bracket",
-    "course": "A laptop open on session 1 of an AI course, Python code and a chart",
-    "app": "A phone showing a tourist guide app pointed at a temple",
-    "flow": "A laptop showing an automation: a WhatsApp order becomes a sheet row, an invoice and a reply",
-    "geo": "A laptop showing an AI assistant’s answer that names a clinic"
+    "wide": "A dark hall with light bars in the ceiling and three stations: screens, a robot arm, and a camera over a conveyor",
+    "mind": "Two glass screens on steel posts: one shows a planned path, the other an assistant booking an appointment",
+    "arm": "A black six-joint robot arm drawing an infinity sign in the air with a line of light",
+    "eyes": "A camera over a conveyor carrying three cartons, a laser line scanning them",
+    "chat": "A tall glass screen showing a conversation: an assistant books a customer in at night",
+    "flow": "A screen showing an automation: the order becomes an invoice, a message and a row in a sheet",
+    "sensors": "A screen showing four sensor readings from a cold room and an alert that the door is open",
+    "web": "A screen showing a bakery website in two languages, beside a phone-sized screen tracking an order",
+    "geo": "A screen showing an AI assistant’s answer that names a shop and links to its site",
+    "course": "A screen showing session 1 of a course: code that makes an LED blink",
+    "exploded": "The robot arm apart, each joint hanging above its place",
+    "joint": "The elbow joint close up: black aluminium and a steel cap",
+    "arm-drawing": "A white line drawing of the robot arm on a dark grid",
+    "draft": "An empty black plinth in the hall, a frame of light being drafted above it"
   }
 }

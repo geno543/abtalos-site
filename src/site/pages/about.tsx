@@ -22,7 +22,7 @@ export function About({ locale }: { locale: Locale }) {
               {a.line.text}
             </p>
           </div>
-          <Img name="symbol" alt={a.line.title} className="symbol-pic" sizes="(min-width: 760px) 55vw, 100vw" />
+          <Img name="wide" alt={m.alt.wide} className="symbol-pic" sizes="(min-width: 760px) 55vw, 100vw" />
         </div>
       </section>
       <section className="sec wrap" style={{ paddingTop: 0 }}>

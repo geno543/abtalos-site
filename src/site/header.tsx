@@ -4,7 +4,7 @@
 import { otherLocale, pathFor, type Locale } from '@/i18n/locales';
 import { getMessages, pageCopy } from '@/i18n/messages';
 import { whatsappHref } from '@/site/contact';
-import { DrawingLockup, Lockup } from '@/site/logo';
+import { DrawingLockup } from '@/site/logo';
 
 export function Header({ locale, path }: { locale: Locale; path: string }) {
   const m = getMessages(locale);
@@ -24,10 +24,10 @@ export function Header({ locale, path }: { locale: Locale; path: string }) {
   ) : null;
 
   return (
-    <header className="site-header" data-solid="false">
+    <header className="site-header" data-solid="false" data-tone={path === '/' ? 'dark' : 'paper'}>
       <div className="wrap bar">
         <a href={pathFor(locale, '/')} className="wordmark" aria-label={m.nav.home}>
-          {path === '/' ? <DrawingLockup /> : <Lockup tone="white" />}
+          <DrawingLockup draw={path === '/'} />
         </a>
         <nav aria-label={m.nav.label} className="site-nav">
           {links.map((l) => (
