@@ -6,6 +6,9 @@
 //   opens at the crossing. CSS only (globals.css, `.symbol-draw`); without `html.motion` the filled
 //   outline simply shows.
 
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
 const LOCKUP_W = 520.98;
 const LOCKUP_H = 116.75;
 
@@ -34,6 +37,27 @@ export function DrawingSymbol({ className }: { className?: string }) {
     <svg viewBox="1.38 -2 159.37 116.75" className={['symbol-draw', className].filter(Boolean).join(' ')} aria-hidden="true" focusable="false">
       <path className="line" pathLength={1} d={LOOP_FINAL} fill="none" stroke="currentColor" strokeWidth={13.5} strokeLinejoin="round" />
       <path className="fill" d={SYM_D} fill="currentColor" />
+    </svg>
+  );
+}
+
+/**
+ * The header lockup on the home page: the symbol's line draws itself, then the filled outline and the
+ * word TALOS arrive (the guide's MOTION rule). The word's outlines are read from the supplied SVG at
+ * build time, never retyped. Without motion it is simply the lockup.
+ */
+export function DrawingLockup({ height = 24 }: { height?: number }) {
+  const svg = readFileSync(join(process.cwd(), 'public', 'brand', 'abtalos-lockup-white.svg'), 'utf8');
+  const paths = Array.from(svg.matchAll(/<path[^>]* d="([^"]+)"/g)).map((m) => m[1]);
+  return (
+    <svg viewBox={`1.38 -2 ${LOCKUP_W} ${LOCKUP_H}`} height={height} width={Math.round((height * LOCKUP_W) / LOCKUP_H)} className="lockup symbol-draw" role="img" aria-label="AB Talos" fill="currentColor" style={{ overflow: 'visible' }}>
+      <path className="line" pathLength={1} d={LOOP_FINAL} fill="none" stroke="currentColor" strokeWidth={13.5} strokeLinejoin="round" />
+      <path className="fill" d={paths[0]} />
+      <g className="word">
+        {paths.slice(1).map((d, i) => (
+          <path key={i} d={d} fillRule="evenodd" />
+        ))}
+      </g>
     </svg>
   );
 }

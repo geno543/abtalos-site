@@ -1,9 +1,9 @@
-// About: "One line. No end." The symbol in chrome, why one line, why Talos, how we hold ourselves, how
-// a project goes, and the team (names and photos a visible placeholder until supplied).
+// About: "One line. No end." Why one line (beside the symbol in chrome), why Talos, how we hold
+// ourselves, and the team (names and photos a visible placeholder until supplied).
 import { Ph, WhenSupplied } from '@/components/placeholder';
 import type { Locale } from '@/i18n/locales';
 import { getMessages, pageCopy } from '@/i18n/messages';
-import { PageHead, Steps } from '@/site/blocks';
+import { PageHead } from '@/site/blocks';
 import { Img } from '@/site/img';
 import { Shell } from '@/site/shell';
 
@@ -14,15 +14,15 @@ export function About({ locale }: { locale: Locale }) {
   return (
     <Shell locale={locale} path="/about">
       <PageHead title={p.title} lead={p.lead} />
-      <section className="wrap">
-        <Img name="symbol" alt={a.line.title} className="symbol-pic" sizes="(min-width: 1440px) 1360px, 100vw" priority />
-      </section>
-      <section className="sec wrap">
-        <div className="two">
-          <h2 className="h2">{a.line.title}</h2>
-          <p className="lead" style={{ maxWidth: '58ch' }}>
-            {a.line.text}
-          </p>
+      <section className="sec wrap" style={{ paddingTop: 0 }}>
+        <div className="two" style={{ alignItems: 'center' }}>
+          <div>
+            <h2 className="h2">{a.line.title}</h2>
+            <p className="lead" style={{ marginTop: 22, maxWidth: '52ch' }}>
+              {a.line.text}
+            </p>
+          </div>
+          <Img name="symbol" alt={a.line.title} className="symbol-pic" sizes="(min-width: 760px) 55vw, 100vw" />
         </div>
       </section>
       <section className="sec wrap" style={{ paddingTop: 0 }}>
@@ -45,12 +45,6 @@ export function About({ locale }: { locale: Locale }) {
             ))}
           </div>
         </div>
-      </section>
-      <section className="sec wrap" style={{ paddingTop: 0 }}>
-        <div className="sec-head">
-          <h2 className="h2">{m.home.how.title}</h2>
-        </div>
-        <Steps locale={locale} />
       </section>
       <section className="sec wrap" style={{ paddingTop: 0 }}>
         <div className="two">

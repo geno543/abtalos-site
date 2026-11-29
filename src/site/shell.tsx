@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react';
 import { Behaviour } from '@/components/behaviour';
 import { CtaWatch } from '@/components/cta-watch';
+import { Smooth } from '@/components/smooth';
 import type { Locale } from '@/i18n/locales';
 import { Footer } from '@/site/footer';
 import { Header } from '@/site/header';
@@ -15,6 +16,7 @@ export function Shell({ locale, path, children, close = true }: { locale: Locale
       <Footer locale={locale} path={path} close={close} />
       <Behaviour />
       <CtaWatch />
+      <Smooth />
     </>
   );
 }

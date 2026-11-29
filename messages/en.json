@@ -34,7 +34,7 @@
   },
   "hero": {
     "title": "Got an idea? We build it.",
-    "lead": "An assistant that answers your customers, a robot for your graduation project, a device that solves a problem, or a course to learn from. One team does the AI, the hardware and the website.",
+    "lead": "Here is what people bring us, and what we build for them.",
     "pick": "Which one are you?"
   },
   "ideas": [
@@ -153,7 +153,8 @@
       "apps-web",
       "geo-seo",
       "iot"
-    ]
+    ],
+    "statement": "Most teams build the software or the hardware. We build both, so the parts fit."
   },
   "composer": {
     "label": "Your idea, in a sentence, any way you like",

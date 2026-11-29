@@ -1,13 +1,14 @@
 'use client';
 // The closing block of every page: write the idea in a sentence and it opens in WhatsApp, written.
-// The placeholder cycles through real kinds of idea until the visitor types; the chips fill one in.
+// The placeholder cycles through real kinds of idea until the visitor types; with `chips`, buttons
+// fill one in (the contact page, where no idea is shown elsewhere).
 // Nothing is stored or sent from the page itself.
 import { useEffect, useState } from 'react';
 import { whatsappHref } from '@/site/contact';
 
-type Props = { label: string; note: string; send: string; prefix: string; ideas: string[]; arrow: string };
+type Props = { label: string; note: string; send: string; prefix: string; ideas: string[]; arrow: string; chips?: boolean };
 
-export function Composer({ label, note, send, prefix, ideas, arrow }: Props) {
+export function Composer({ label, note, send, prefix, ideas, arrow, chips = false }: Props) {
   const [text, setText] = useState('');
   const [k, setK] = useState(0);
   useEffect(() => {
@@ -27,6 +28,7 @@ export function Composer({ label, note, send, prefix, ideas, arrow }: Props) {
           </a>
         </div>
       </div>
+      {chips ? (
       <div className="composer-chips">
         {ideas.map((it) => (
           <button key={it} type="button" className="chip" onClick={() => setText(it)}>
@@ -34,6 +36,7 @@ export function Composer({ label, note, send, prefix, ideas, arrow }: Props) {
           </button>
         ))}
       </div>
+      ) : null}
     </div>
   );
 }

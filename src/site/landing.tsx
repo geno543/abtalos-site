@@ -1,15 +1,23 @@
-// Home, direction A: "the idea becomes a thing". 1: an idea types itself in its owner's words and the
-// thing it became appears beside it (four kinds of visitor; they can pick themselves). 2: each idea
-// gets its own screen: the thing, the idea, what we build, in three lines. 3: what else we build.
-// 4: how it goes. 5: what people ask. The footer closes with the composer (write it, send it).
-import { IdeaHero } from '@/components/idea-hero';
+// Home, direction A: "the idea becomes a thing". 1: one scene, told once: four ideas in their owners'
+// words, each becoming the thing we built (a held scene on wide screens, four steps on a phone).
+// 2: one statement (why one team), then what else we build, as pictures. 3: how it goes. 4: what people ask. The footer closes with the composer.
+// The logo is the header's alone: nothing below repeats it.
+import { IdeaScene } from '@/components/idea-scene';
 import type { Locale } from '@/i18n/locales';
 import { pathFor } from '@/i18n/locales';
 import { getMessages } from '@/i18n/messages';
-import { jsonLd, Questions, Spec, Steps, Thing } from '@/site/blocks';
-import { DrawingSymbol } from '@/site/logo';
-import { Shell } from '@/site/shell';
+import { jsonLd, Questions, Steps, Thing } from '@/site/blocks';
 import { SITE_URL } from '@/site/env';
+import { Img } from '@/site/img';
+import { Shell } from '@/site/shell';
+
+// Each thing at work: the states that play before its finished picture (see idea-scene.tsx).
+const STATES: Record<string, string[]> = {
+  assistant: ['assistant-s1', 'assistant-s2', 'assistant-s3', 'assistant-s4'],
+  device: ['device-off'],
+  course: ['course-s2', 'course-s3'],
+};
+const SIZES = '(min-width: 761px) 50vw, 100vw';
 
 export function Landing({ locale }: { locale: Locale }) {
   const m = getMessages(locale);
@@ -27,51 +35,50 @@ export function Landing({ locale }: { locale: Locale }) {
   };
   return (
     <Shell locale={locale} path="/">
-      <section className="hero wrap" aria-labelledby="hero-title">
-        <IdeaHero
-          ideas={m.ideas}
-          pick={m.hero.pick}
-          pictures={m.ideas.map((it, i) => (
-            <Thing key={it.img} locale={locale} name={it.img} sizes="(min-width: 760px) 50vw, 100vw" priority={i === 0} />
-          ))}
-          head={
-            <>
-              <DrawingSymbol className="hero-symbol" />
-              <h1 id="hero-title">{m.hero.title}</h1>
-            </>
-          }
-          foot={<p className="lead">{m.hero.lead}</p>}
-        />
+      <IdeaScene
+        title={m.hero.title}
+        lead={m.hero.lead}
+        see={h.see}
+        pick={m.hero.pick}
+        steps={m.ideas.map((it) => ({ who: it.who, idea: it.idea, thing: it.thing, what: it.what, href: pathFor(locale, it.href) }))}
+        look={{ step: 1, count: 25, dir: '/seq/look' }}
+        pictures={m.ideas.map((it, i) =>
+          [...(STATES[it.img] ?? []), it.img].map((name, k, all) =>
+            k === all.length - 1 ? (
+              <Thing key={name} locale={locale} name={name} sizes={SIZES} priority={i === 0} />
+            ) : (
+              <Img key={name} name={name} alt="" sizes={SIZES} />
+            ),
+          ),
+        )}
+      />
+
+      <section className="sec wrap statement">
+        <p>{h.statement}</p>
       </section>
 
-      {m.ideas.map((it, i) => (
-        <section key={it.img} className="chap" aria-labelledby={`chap-${i}`}>
-          <div className="chap-in wrap">
-            <Thing locale={locale} name={it.img} className="chap-pic" sizes="(min-width: 760px) 55vw, 100vw" />
-            <div>
-              <span className="k">
-                0{i + 1} · {it.who}
-              </span>
-              <h2 id={`chap-${i}`}>{it.thing}</h2>
-              <blockquote>«{it.idea}»</blockquote>
-              <Spec items={it.what} />
-              <p className="tags">{it.tags}</p>
-              <a className="link" href={pathFor(locale, it.href)}>
-                {h.see} <span className="arrow">→</span>
+      <section className="sec wrap" style={{ paddingTop: 0 }}>
+        <div className="sec-head">
+          <h2 className="display">{h.alsoTitle}</h2>
+          <a className="link" href={pathFor(locale, '/solutions')}>
+            {m.pages.solutions.nav} <span className="arrow">→</span>
+          </a>
+        </div>
+        <div className="tiles">
+          {h.also.map((s) => {
+            const sol = m.solutions[s as keyof typeof m.solutions];
+            return (
+              <a key={s} className="tile" href={pathFor(locale, `/solutions/${s}`)}>
+                <span className="tile-pic">
+                  <Thing locale={locale} name={sol.img} sizes="(min-width: 761px) 50vw, 100vw" />
+                </span>
+                <span className="tile-text">
+                  <b>{sol.name}</b>
+                  <span>{sol.short}</span>
+                </span>
               </a>
-            </div>
-          </div>
-        </section>
-      ))}
-
-      <section className="sec wrap">
-        <div className="also">
-          <span className="k">{h.alsoTitle}</span>
-          {h.also.map((s) => (
-            <a key={s} className="chip" href={pathFor(locale, `/solutions/${s}`)}>
-              {m.solutions[s as keyof typeof m.solutions].name}
-            </a>
-          ))}
+            );
+          })}
         </div>
       </section>
 

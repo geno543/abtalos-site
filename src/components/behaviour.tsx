@@ -1,7 +1,7 @@
 'use client';
 // The page's quiet behaviour, in one place:
 // - the header turns solid once the page has scrolled (an observer on a marker, not a scroll handler);
-// - `.rise` elements fade up when they reach the screen (moving page only).
+// - what starts below the screen reveals as it arrives (moving page only).
 import { useEffect } from 'react';
 
 export function Behaviour() {
@@ -17,6 +17,18 @@ export function Behaviour() {
     solid.observe(mark);
     const cleanups: (() => void)[] = [() => solid.disconnect(), () => mark.remove()];
     if (document.documentElement.classList.contains('motion')) {
+      // Reveal on arrival: headings wipe in, rows and pictures rise, a little after each other. Only
+      // what starts below the screen is prepared, so nothing already visible ever blinks.
+      const sel = 'main h2, main .lead, .statement p, .spec li, .rows > div, .tracks li, .sol-row, .steps li, .faq details, .views figure, .tile, .composer, .symbol-pic, .head-pic';
+      const targets = Array.from(document.querySelectorAll<HTMLElement>(sel)).filter((el) => !el.closest('.scene, .seq') && el.getBoundingClientRect().top > window.innerHeight * 0.9);
+      const seen = new Map<Element, number>();
+      targets.forEach((el) => {
+        const p = el.parentElement!;
+        const i = seen.get(p) ?? 0;
+        seen.set(p, i + 1);
+        el.style.setProperty('--i', String(Math.min(i, 7)));
+        el.dataset.rv = el.tagName === 'H2' || el.closest('.statement') ? 'mask' : 'rise';
+      });
       const rise = new IntersectionObserver(
         (entries) =>
           entries.forEach((e) => {
@@ -27,7 +39,7 @@ export function Behaviour() {
           }),
         { rootMargin: '0px 0px -8% 0px' },
       );
-      document.querySelectorAll('.rise').forEach((el) => rise.observe(el));
+      targets.forEach((el) => rise.observe(el));
       cleanups.push(() => rise.disconnect());
     }
     return () => cleanups.forEach((c) => c());

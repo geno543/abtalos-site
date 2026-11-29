@@ -1,8 +1,9 @@
 // Solutions: the seven things we build, each as a row: its picture from the family, its name, what it
-// is, the idea it answers (in the asker's words), and the way to its own page.
+// is, the idea it answers (in the asker's words), and the way to its own page. (How a project goes is
+// on the home and contact pages, not repeated here.)
 import { pathFor, type Locale } from '@/i18n/locales';
 import { getMessages, pageCopy } from '@/i18n/messages';
-import { PageHead, Steps, Thing } from '@/site/blocks';
+import { PageHead, Thing } from '@/site/blocks';
 import { solutionSlugs } from '@/site/data';
 import { Shell } from '@/site/shell';
 
@@ -35,12 +36,6 @@ export function Solutions({ locale }: { locale: Locale }) {
             );
           })}
         </ul>
-      </section>
-      <section className="sec wrap">
-        <div className="sec-head">
-          <h2 className="display">{m.home.how.title}</h2>
-        </div>
-        <Steps locale={locale} />
       </section>
     </Shell>
   );

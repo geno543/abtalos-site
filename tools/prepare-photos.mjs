@@ -19,7 +19,14 @@ const pick = (...paths) => paths.find((p) => existsSync(p));
 const sources = {
   assistant: F + 'assistant.png',
   robot: F + 'robot.png',
-  device: pick(F + 'device-front.png', F + 'device.png'),
+  'device-off': pick(F + 'device-front.png', F + 'device.png'),
+  device: pick(F + 'device-on.png', F + 'device-front.png', F + 'device.png'),
+  'assistant-s1': F + 'assistant-s1.png',
+  'assistant-s2': F + 'assistant-s2.png',
+  'assistant-s3': F + 'assistant-s3.png',
+  'assistant-s4': F + 'assistant-s4.png',
+  'course-s2': F + 'course-s2.png',
+  'course-s3': F + 'course-s3.png',
   'device-side': pick(F + 'device-side.png', F + 'device-side.png.tmp', F + 'device.png'),
   course: pick(F + 'redo/course.png', F + 'course.png'),
   app: F + 'app.png',
@@ -36,8 +43,11 @@ const sources = {
 const manifest = {};
 for (const [name, file] of Object.entries(sources)) {
   if (!file || !existsSync(file)) { console.log(name, 'missing'); continue; }
-  const buf = await sharp(file).flatten({ background: name === 'unit-drawing' ? '#ffffff' : '#000000' }).png().toBuffer();
-  const { width: w0, height: h0 } = await sharp(buf).metadata();
+  // The renders are pure black; the page is #0a0a0b. Lighten them onto the page colour here, once,
+  // so no box edge shows and no blend mode runs in the browser (it made scrolling stutter).
+  const src = await sharp(file).flatten({ background: name === 'unit-drawing' ? '#ffffff' : '#000000' }).png().toBuffer();
+  const { width: w0, height: h0 } = await sharp(src).metadata();
+  const buf = name === 'unit-drawing' ? src : await sharp({ create: { width: w0, height: h0, channels: 3, background: '#0a0a0b' } }).composite([{ input: src, blend: 'lighten' }]).png().toBuffer();
   const widths = [...new Set([...WIDTHS.filter((w) => w < w0), w0])].sort((a, b) => a - b);
   for (const w of widths) await sharp(buf).resize({ width: w }).webp({ quality: 82 }).toFile(`${OUT}/${name}-${w}.webp`);
   manifest[name] = { widths, w: w0, h: h0 };
@@ -45,3 +55,17 @@ for (const [name, file] of Object.entries(sources)) {
 }
 writeFileSync('src/site/photos.json', JSON.stringify(manifest, null, 2) + '\n');
 console.log('photos.json written');
+
+// the robot's head turn (3d/build_family.py --shots look) → public/seq/look/fNNN.webp, on the page colour
+const LOOK = F + 'look';
+if (existsSync(LOOK)) {
+  mkdirSync('public/seq/look', { recursive: true });
+  const { readdirSync } = await import('node:fs');
+  const files = readdirSync(LOOK).filter((f) => /^f\d+\.png$/.test(f)).sort();
+  for (const [i, f] of files.entries()) {
+    const src = await sharp(`${LOOK}/${f}`).resize({ width: 1120 }).png().toBuffer();
+    const { width, height } = await sharp(src).metadata();
+    await sharp({ create: { width, height, channels: 3, background: '#0a0a0b' } }).composite([{ input: src, blend: 'lighten' }]).webp({ quality: 78 }).toFile(`public/seq/look/f${String(i).padStart(3, '0')}.webp`);
+  }
+  console.log('look', files.length, 'frames');
+}

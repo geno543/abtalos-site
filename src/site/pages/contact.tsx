@@ -21,7 +21,7 @@ export function Contact({ locale }: { locale: Locale }) {
             {p.lead}
           </p>
         </div>
-        <Composer label={m.composer.label} note={m.composer.note} send={m.composer.send} prefix={m.composer.prefix} ideas={m.ideas.map((i) => i.idea)} arrow="→" />
+        <Composer label={m.composer.label} note={m.composer.note} send={m.composer.send} prefix={m.composer.prefix} ideas={m.ideas.map((i) => i.idea)} arrow="→" chips />
       </section>
       <section className="sec wrap" style={{ paddingTop: 0 }}>
         <div className="rows">

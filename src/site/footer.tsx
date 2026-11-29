@@ -27,7 +27,7 @@ export function Footer({ locale, path, close = true }: { locale: Locale; path: s
               note={m.composer.note}
               send={m.composer.send}
               prefix={m.composer.prefix}
-              ideas={m.ideas.map((i) => i.idea)}
+              ideas={m.home.also.filter((s) => path !== `/solutions/${s}`).map((s) => m.details.solutions[s as keyof typeof m.details.solutions].idea)}
               arrow="→"
             />
           </div>
